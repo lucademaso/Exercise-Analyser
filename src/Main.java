@@ -37,5 +37,20 @@ public class Main {
 		scanner.close();
 
 		System.out.println("Loaded " + exercises.size() + " exercises.");
+
+		//User input section
+		Scanner input = new Scanner(System.in);
+		
+		//Shows numbered list of exercises
+		for (int i = 0; i < exercises.size(); i++) {
+			System.out.println((i + 1) + ". " + exercises.get(i).getName());
+		}
+
+		System.out.print("Select an exercise: ");
+		int choice = input.nextInt();
+
+		Exercise selected = exercises.get(choice - 1);
+
+		System.out.println("You selected: " + selected.getName());
 	}
 }
