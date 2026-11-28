@@ -1,7 +1,6 @@
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Scanner;
-import java.io.IOException;
 import java.io.FileNotFoundException;
 public class Main {
 	public static void main(String[] args) {
@@ -122,8 +121,12 @@ public class Main {
 		//Prints out all covered muscles
 		System.out.println("\nCovered Muscle Groups: ");
 
-		for (String muscle : coveredMuscles) {
-			System.out.println("\t- " + muscle);
+		if (coveredMuscles.isEmpty()) {
+			System.out.println("No muscles covered");
+		} else {
+			for (String muscle : coveredMuscles) {
+				System.out.println("\t- " + muscle);
+			}
 		}
 
 			//Determine uncovered muscle groups section
@@ -153,8 +156,45 @@ public class Main {
 		
 		System.out.println("\nUncovered Muscle Groups:");
 
-		for (String muscle : uncoveredMuscles) {
-			System.out.println("\t- " + muscle);
+		if (uncoveredMuscles.isEmpty()) {
+			System.out.println("\tAll muscles covered");
+		} else {
+			for (String muscle : uncoveredMuscles) {
+				System.out.println("\t- " + muscle);
+			}
+		}
+
+			//Recommendation feature
+		ArrayList<Exercise> recommendedExercises = new ArrayList<>();
+
+		for (String uncoveredMuscle : uncoveredMuscles) {
+			
+			for (Exercise exercise : exercises) {
+
+				//Skip exercises already selected
+				if (selectedExercises.contains(exercise)) {
+					continue;
+				}
+
+				//Checks if exercise targets the uncovered muscle
+				if (exercise.getMuscleGroups().contains(uncoveredMuscle)) {
+
+					//Avoid duplicate recommendations
+					if (!recommendedExercises.contains(exercise)) {
+						recommendedExercises.add(exercise);
+					}
+				}
+			}
+		}
+
+		System.out.println("\nRecommended Exercises:");
+
+		if (recommendedExercises.isEmpty()) {
+			System.out.println("\tNo recommendations available.");
+		} else {
+			for (Exercise exercise : recommendedExercises) {
+				System.out.println("\t- " + exercise.getName());
+			}
 		}
 
 	}
