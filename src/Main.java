@@ -52,34 +52,35 @@ public class Main {
 
 		ArrayList<Exercise> selectedExercises = new ArrayList<>();
 
+		//Finds selected exercises using user numbers
 		for (String num : selections) {
 			int index = Integer.parseInt(num);
 			selectedExercises.add(exercises.get(index - 1));
 		}
 		
-
+		
+		//Prints selected exercises
 		for (Exercise ex : selectedExercises) {
 			System.out.println("You selected: " + ex.getName());
 		}
 		
-		/*  -- Code postponed until fixing exercise selection --
-			//Tracking muscle groups section
+			//Tracking covered muscle groups section
 		ArrayList<String> coveredMuscles = new ArrayList<>();
 		
 		//Adds all covered muscles from selected exercises
-			for (Exercise exercise : selectedExercises) {
-			for (String muscle : exercise.getMuscleGroups()) 
+		for (Exercise exercise : selectedExercises) {
+			for (String muscle : exercise.getMuscleGroups()) { 
 				if (!coveredMuscles.contains(muscle)) {
 					coveredMuscles.add(muscle);
 				}
 			}
 		}
-
+		
+		//Prints out all covered muscles
 		System.out.println("Covered Muscle Groups: ");
 
 		for (String muscle : coveredMuscles) {
 			System.out.println(muscle);
 		}
-		*/
 	}
 }
