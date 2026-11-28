@@ -1,17 +1,23 @@
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Scanner;
 import java.io.IOException;
+import java.io.FileNotFoundException;
 public class Main {
-	public static void main(String[] args) throws IOException {
+	public static void main(String[] args) {
 			//File loading section
 		System.out.println("Exercise Analyzer");
 
 		ArrayList<Exercise> exercises = new ArrayList<>();
-
-
-		Scanner scanner = new Scanner(new File("data/exercises.csv"));
+		
+		//Creates scanner on file if file is found
+		Scanner scanner;
+		try {
+			scanner = new Scanner(new File("data/exercises.csv"));
+		} catch (FileNotFoundException e) {
+			System.out.println("Exercise database not found.");
+			return;
+		}
 		
 		//Skips header line
 		scanner.nextLine();
@@ -20,6 +26,12 @@ public class Main {
 		while (scanner.hasNextLine()) {
 			String line = scanner.nextLine();
 			String[] parts = line.split(",");
+			
+			//Skips row if it has less than 3 columns
+			if (parts.length <3) {
+				System.out.println("Skipping invalid CSV row.");
+				continue;
+			}
 
 			String name = parts[0];
 			String type = parts[1];
@@ -48,17 +60,47 @@ public class Main {
 		}
 
 		System.out.print("Select exercises using numbers seperated by commas: ");
-		String[] selections = input.nextLine().split(",");
+		
+		
+		//Gets user input
+		String inputLine = input.nextLine().trim();
+		input.close();
+
+		if (inputLine.isEmpty()) {
+			System.out.println("No exercises selected.");
+			return;
+		}
+
+
+		String[] selections = inputLine.split(",");
 
 		ArrayList<Exercise> selectedExercises = new ArrayList<>();
 
 		//Finds selected exercises using user numbers
 		for (String num : selections) {
-			int index = Integer.parseInt(num);
-			selectedExercises.add(exercises.get(index - 1));
+
+			num = num.trim();
+
+			try {
+				int index = Integer.parseInt(num);
+
+				if (index < 1 || index > exercises.size()) {
+					System.out.println(index + " is not a valid exercise number.");
+					continue;
+				}
+
+				selectedExercises.add(exercises.get(index - 1));
+
+			} catch (NumberFormatException e) {
+				System.out.println(num + " is not a valid number.");
+			}
 		}
 		
-		
+		//Ends program if nothing is selected
+		if (selectedExercises.isEmpty()) {
+			System.out.println("No valid exercises selected.");
+			return;
+		}
 		//Prints selected exercises
 		System.out.println("\nYou selected: ");
 		for (Exercise ex : selectedExercises) {
