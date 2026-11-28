@@ -4,7 +4,8 @@ import java.util.Arrays;
 import java.util.Scanner;
 import java.io.IOException;
 public class Main {
-	public static void main(String[] args) throws IOException{
+	public static void main(String[] args) throws IOException {
+			//File loading section
 		System.out.println("Exercise Analyzer");
 
 		ArrayList<Exercise> exercises = new ArrayList<>();
@@ -38,19 +39,47 @@ public class Main {
 
 		System.out.println("Loaded " + exercises.size() + " exercises.");
 
-		//User input section
+			//User input section
 		Scanner input = new Scanner(System.in);
-		
+			
 		//Shows numbered list of exercises
 		for (int i = 0; i < exercises.size(); i++) {
 			System.out.println((i + 1) + ". " + exercises.get(i).getName());
 		}
 
-		System.out.print("Select an exercise: ");
-		int choice = input.nextInt();
+		System.out.print("Select exercises using numbers seperated by commas: ");
+		String[] selections = input.nextLine().split(",");
 
-		Exercise selected = exercises.get(choice - 1);
+		ArrayList<Exercise> selectedExercises = new ArrayList<>();
 
-		System.out.println("You selected: " + selected.getName());
+		for (String num : selections) {
+			int index = Integer.parseInt(num);
+			selectedExercises.add(exercises.get(index - 1));
+		}
+		
+
+		for (Exercise ex : selectedExercises) {
+			System.out.println("You selected: " + ex.getName());
+		}
+		
+		/*  -- Code postponed until fixing exercise selection --
+			//Tracking muscle groups section
+		ArrayList<String> coveredMuscles = new ArrayList<>();
+		
+		//Adds all covered muscles from selected exercises
+			for (Exercise exercise : selectedExercises) {
+			for (String muscle : exercise.getMuscleGroups()) 
+				if (!coveredMuscles.contains(muscle)) {
+					coveredMuscles.add(muscle);
+				}
+			}
+		}
+
+		System.out.println("Covered Muscle Groups: ");
+
+		for (String muscle : coveredMuscles) {
+			System.out.println(muscle);
+		}
+		*/
 	}
 }
