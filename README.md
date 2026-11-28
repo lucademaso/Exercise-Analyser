@@ -4,7 +4,7 @@ A Java program that will analyze exercises/stretches and display the covered mus
 
 ## The Problem / Goal
 
-I love to run and workout, so I know stretching is very important, but I always have to look at which stretches and which workouts cover what muscle groups and areas. It becomes tedius and confusing to find which stretches and exercise I should be doing, so I wanted to create a program that can help to make it easier.
+I love to run and workout, so I know stretching is very important, but I always have to look at which stretches and which workouts cover what muscle groups and areas. It becomes tedious and confusing to find which stretches and exercises I should be doing, so I wanted to create a program that can help to make it easier.
 
 ## MVP Scope
 
@@ -38,16 +38,21 @@ The user selects the exercises they have completed, and the program:
 ## Tech Stack
 
 - **Language:** Java
-- **Libraries/Packages:** Java Collectoins Framework (`ArrayList`, `HashSet`), `java.io`, `java.util`
+- **Libraries/Packages:** Java Collections Framework (`ArrayList`), `java.io`, `java.util`
 - **Data Storage:** CSV files
 - **GUI Framework (scheduled):** Java Swing
 - **External Tools:** Git, Github, IntelliJ IDEA
 
 ## Setup
 
+### Requirements
+
+- Java JDK 17 or newer
+- Git
+
 Clone the repository:
 ```bash
-git clone https://github.com/lucademaos/Exercise-Analyser.git
+git clone https://github.com/lucademaso/Exercise-Analyser.git
 cd Exercise-Analyser
 ```
 
@@ -63,16 +68,69 @@ javac src/*.java
 Run the application:
 
 ```bash
-java Main
+java -cp src Main
 ```
 
-The program will display available exercises and promp the user to selct one or more exercises.
+The program will display available exercises and prompt the user to select one or more exercises.
 
-## Roadmap (Future Plans)
+## Example Run
 
+Printed:
 
+```text
+Exercise Analyzer
+Loaded 9 exercises.
+1. Pushups
+2. Squats
+3. Hamstring Stretch
+4. Running
+5. Pullups
+6. Bent Over Rows
+7. Plank
+8. Calf Raises
+9. Bicep Curls
+```
 
-- [ ] Recommend exercises that target neglected muscle groups
+```text
+Select exercises using numbers separated by commas: 1,4
+```
+
+Output:
+
+```text
+You selected:
+    - Pushups
+    - Running
+
+Covered Muscle Groups:
+    - Chest
+    - Shoulders
+    - Triceps
+    - Quads
+    - Hamstrings
+    - Calves
+
+Uncovered Muscle Groups:
+    - Back
+    - Biceps
+    - Core
+    - Glutes
+
+Recommended Exercises:
+    - Pullups
+    - Bent Over Rows
+    - Bicep Curls
+    - Plank
+    - Squats
+```
+
+## Demo
+
+Video Walkthrough: [TO BE ADDED]
+
+## Roadmap
+
+- [x] Recommend exercises that target neglected muscle groups
 - [ ] Differentiate between primary and secondary muscle groups
 - [ ] Track workout/stretch history across multiple days
 - [ ] Add a GUI for selsecting exercises and viewing results
