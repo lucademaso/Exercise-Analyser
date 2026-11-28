@@ -91,6 +91,8 @@ Loaded 9 exercises.
 9. Bicep Curls
 ```
 
+Input:
+
 ```text
 Select exercises using numbers separated by commas: 1,4
 ```
@@ -126,7 +128,7 @@ Recommended Exercises:
 
 ## Demo
 
-Video Walkthrough: [TO BE ADDED]
+Video Walkthrough: https://youtu.be/Kbqrc6hws0c
 
 ## Roadmap
 
