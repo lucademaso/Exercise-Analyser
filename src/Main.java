@@ -60,9 +60,9 @@ public class Main {
 		
 		
 		//Prints selected exercises
-		System.out.println("You selected: ");
+		System.out.println("\nYou selected: ");
 		for (Exercise ex : selectedExercises) {
-			System.out.println("\t" + ex.getName());
+			System.out.println("\t- " + ex.getName());
 		}
 		
 			//Tracking covered muscle groups section
@@ -78,10 +78,10 @@ public class Main {
 		}
 		
 		//Prints out all covered muscles
-		System.out.println("Covered Muscle Groups: ");
+		System.out.println("\nCovered Muscle Groups: ");
 
 		for (String muscle : coveredMuscles) {
-			System.out.println("\t" + muscle);
+			System.out.println("\t- " + muscle);
 		}
 
 			//Determine uncovered muscle groups section
@@ -109,10 +109,10 @@ public class Main {
 			}
 		}
 		
-		System.out.println("Uncovered Muscle Groups:");
+		System.out.println("\nUncovered Muscle Groups:");
 
 		for (String muscle : uncoveredMuscles) {
-			System.out.println("\t" + muscle);
+			System.out.println("\t- " + muscle);
 		}
 
 	}
